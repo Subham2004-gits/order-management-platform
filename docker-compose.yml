@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: order-postgres
+    environment:
+      POSTGRES_DB: order_service_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Subham@2004
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - order-network
+
+  order-app:
+    build:
+      context: .
+      dockerfile: Dockerfile   # make sure this is your correct Dockerfile name
+    container_name: order-app
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/order_service_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: Subham@2004
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SERVER_PORT: 8095
+    ports:
+      - "8095:8095"
+    depends_on:
+      - postgres
+    networks:
+      - order-network
+
+volumes:
+  postgres-data:
+
+networks:
+  order-network:
+    driver: bridge

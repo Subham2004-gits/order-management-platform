@@ -1,0 +1,24 @@
+server.port=8095
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/order_service_db
+spring.datasource.username=postgres
+spring.datasource.password=Subham@2004
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+
+spring.devtools.restart.enabled=true
+
+# Actuator
+management.endpoints.web.base-path=/actuator
+management.endpoints.web.exposure.include=*
+management.endpoint.health.show-details=always
+
+# Prevent MVC from overriding actuator
+spring.web.resources.add-mappings=false
+
+spring.main.web-application-type=servlet
+
